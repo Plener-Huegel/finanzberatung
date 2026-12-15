@@ -1,233 +1,1259 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Altersvorsorgedepot-Rechner</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Altersvorsorgedepot – Förderrechner | PH-Finanzen</title>
+  <meta name="description" content="Altersvorsorgedepot ab 2027: Berechne Grundzulage, Kinderzulage, möglichen Steuervorteil und Depotkapital mit dem Fördercheck von PH-Finanzen." />
+  <link rel="canonical" href="https://www.ph-finanzen.de/avd.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500&family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #142f29;
-      --muted: #50665e;
-      --green: #00755e;
-      --mint: #c5efad;
-      --line: #d8e4da;
+      --primary: #2e6f80;
+      --accent: #f0b85c;
+      --danger: #b91c1c;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d9e2ec;
+      --soft: #f8fbff;
+      --soft-safe: #ecfdf5;
+      --soft-warn: #fff7ed;
+      --wa: #22c55e;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
     }
+
     * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      background: #f2f6ef;
-      color: var(--ink);
-      font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+      font-family: "Arimo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #fef3c7 0, #f4f8f8 35%, #dbeafe 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
-    .wrap { width: min(1050px, calc(100% - 32px)); margin: auto; }
-    header { background: #102e29; color: white; padding: 24px 0; }
-    header p { color: #d4e6da; }
-    h1, h2, h3, p { margin: 0; }
-    h1 { font-size: clamp(34px, 6vw, 56px); letter-spacing: -.055em; }
-    h2 { font-size: 19px; }
-    h3 { font-size: 15px; }
-    main {
-      display: grid;
-      grid-template-columns: 310px minmax(0, 1fr);
-      gap: 20px;
-      padding: 20px 0 32px;
-      align-items: start;
-    }
-    .box {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .wide { grid-column: 1 / -1; }
-    label { display: block; font-size: 12px; font-weight: 650; }
-    input, select, button { font: inherit; }
-    input[type="number"], select {
+
+    img, video, iframe {
+      max-width: 100%;
+      height: auto;
       display: block;
-      width: 100%;
-      margin-top: 3px;
-      padding: 7px;
-      background: #f8faf7;
-      color: var(--ink);
-      border: 1px solid #bfcfc3;
-      border-radius: 7px;
     }
-    .row select { width: auto; margin: 0; }
-    button {
-      border: 0;
-      border-radius: 8px;
-      background: var(--mint);
-      color: var(--ink);
-      padding: 7px 11px;
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #fff;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to right, #ffffff, #fef3c7);
+      gap: 1rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .topbar-avatars {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-avatars img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+      border: 2px solid #fff;
+      background: #fff;
+    }
+
+    .topbar-avatars img + img { margin-left: -10px; }
+
+    .topbar-title {
+      font-family: "Raleway", system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .topbar-tagline {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .menu-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-left: auto;
+    }
+
+    .menu-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .burger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
       cursor: pointer;
-      font-size: 12px;
+      padding: 0;
+    }
+
+    .burger-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .burger-lines span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      background: #4a787d;
+      border-radius: 999px;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(2) { opacity: 0; }
+    .burger-btn[aria-expanded="true"] .burger-lines span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      z-index: 40;
+    }
+
+    .menu-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(420px, 80vw);
+      background: #fff;
+      box-shadow: -8px 0 20px rgba(0, 0, 0, 0.15);
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 50;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-panel.open { transform: translateX(0); }
+
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-header-title {
+      font-family: "Raleway", system-ui, sans-serif;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .menu-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--primary);
+      font-size: 1.4rem;
+      padding: 0;
+    }
+
+    .menu-content { flex: 1; padding: 0.8rem 0; }
+    .menu-section { padding: 0; margin: 0; }
+
+    .menu-section-title {
+      font-family: "Raleway", system-ui, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.75rem;
+      color: var(--primary);
+      padding: 0.8rem 1.2rem 0.4rem;
+      margin: 0;
+    }
+
+    .menu-section-links {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-section-links a {
+      display: flex;
+      align-items: center;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.92rem;
+      color: #1f2937;
+      border-left: 3px solid transparent;
+    }
+
+    .menu-section-links a:hover { background: #f3f4f6; }
+    .menu-section-links a.active { border-left-color: var(--accent); background: rgba(244, 190, 105, 0.08); }
+
+    header.hero {
+      padding: 2.2rem 1.6rem 2.1rem;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top left, #fff7ed 0, #ffffff 45%, #e0f2fe 100%);
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-text { flex: 1 1 260px; min-width: 0; }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-label .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: "Raleway", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      margin: 0 0 0.7rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 strong { color: var(--primary); }
+
+    .hero-lead {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      max-width: 44rem;
+      font-size: 0.98rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.8rem 0 1.2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge .arrow { font-size: 0.9rem; color: var(--primary); }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: stretch;
+      margin-top: 1rem;
+    }
+
+    .btn-primary, .btn-secondary, .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+      white-space: nowrap;
+      transition: transform 0.12s ease, filter 0.12s ease;
+      min-height: 54px;
+      height: 54px;
+      line-height: 1.2;
+      flex: 0 0 auto;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1f2933;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-secondary, .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover, .btn-wa:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+
+    .hero-photo {
+      flex: 0 0 450px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 360px;
+      min-height: 430px;
+    }
+
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f4be69 0, #ffffff 52%, #cfe7ff 100%);
+      opacity: 0.62;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 0;
+    }
+
+    .hero-people {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 16px;
+      padding: 28px 24px 118px;
+      z-index: 1;
+    }
+
+    .hero-person {
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-image-box {
+      width: 210px;
+      height: 290px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .hero-image-box img {
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.16));
+    }
+
+    .hero-person.jonas { left: 52px; top: -3px; position: relative; }
+    .hero-person.jonas .hero-image-box img { width: 341px; max-width: none; max-height: 435px; transform: translateY(12px); }
+    .hero-person.timo { left: -40px; top: -3px; position: relative; }
+    .hero-person.timo .hero-image-box img { width: 168px; max-width: none; max-height: 225px; transform: translateY(12px); }
+
+    .hero-card {
+      position: absolute;
+      bottom: -12px;
+      right: 52px;
+      background: #fff;
+      padding: 16px 22px;
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+      z-index: 3;
+      width: 338px;
+      color: var(--muted);
+    }
+
+    .hero-card h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-family: "Raleway", system-ui, sans-serif;
+      font-size: 0.9rem;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .hero-card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.83rem;
+    }
+
+    main {
+      padding: 1.8rem 1.6rem 2.3rem;
+      flex: 1;
+      background: linear-gradient(to bottom, #ffffff 0, #f9fafb 100%);
+    }
+
+    section { margin-bottom: 2rem; }
+
+    h2 {
+      font-family: "Raleway", system-ui, sans-serif;
+      margin: 0 0 0.4rem;
+      font-size: 1.45rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .section-subtitle {
+      margin-bottom: 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.2rem;
+    }
+
+    .stat-card {
+      border-radius: 18px;
+      padding: 1rem;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card.blue {
+      background: linear-gradient(160deg, #eff6ff 0, #ffffff 85%);
+      border-color: #bfdbfe;
+    }
+
+    .stat-card.orange {
+      background: linear-gradient(160deg, #fff7ed 0, #ffffff 85%);
+      border-color: #fdba74;
+    }
+
+    .stat-card.green {
+      background: linear-gradient(160deg, #ecfdf5 0, #ffffff 85%);
+      border-color: #86efac;
+    }
+
+    .stat-number {
+      font-family: "Raleway", system-ui, sans-serif;
+      font-size: 1.55rem;
+      line-height: 1;
+      font-weight: 800;
+      margin: 0 0 0.35rem;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.1rem 1.15rem;
+    }
+
+    .card-title {
+      font-family: "Raleway", system-ui, sans-serif;
+      font-weight: 800;
+      margin: 0 0 0.45rem;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+
+    .card p {
+      margin: 0 0 0.5rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .card ul ul {
+      margin: 0.2rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .signal-card {
+      background: linear-gradient(160deg, var(--soft-warn) 0, #ffffff 80%);
+      border-color: #fed7aa;
+    }
+
+    .blue-card {
+      background: linear-gradient(160deg, #eef6ff 0, #ffffff 80%);
+      border-color: #bfdbfe;
+    }
+
+    .amber-card {
+      background: linear-gradient(160deg, #fff8e8 0, #ffffff 80%);
+      border-color: #fcd34d;
+    }
+
+    .green-card {
+      background: linear-gradient(160deg, #ecfdf5 0, #ffffff 80%);
+      border-color: #86efac;
+    }
+
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .calc-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary);
       font-weight: 700;
     }
-    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-    summary { cursor: pointer; font-weight: 650; }
-    form details { margin-top: 16px; }
-    details p { margin-top: 8px; }
-    .small, small { color: var(--muted); font-size: 12px; }
-    .child { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 6px; margin: 8px 0; }
-    .check { display: flex; align-items: center; gap: 6px; }
-    .breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; }
-    .breakdown div { background: #f6f9f5; border-top: 3px solid #31534a; border-radius: 6px; padding: 8px; }
-    .breakdown div:nth-child(2) { border-color: var(--green); }
-    .breakdown div:nth-child(3) { border-color: #81aa5c; }
-    dt { color: var(--muted); font-size: 12px; }
-    dd { margin: 4px 0 0; font-size: clamp(14px, 2.5vw, 24px); font-weight: 750; overflow-wrap: anywhere; }
-    .quote { background: #102e29; color: white; padding: 7px 10px; border-radius: 8px; margin-top: 10px; }
-    .quote strong { color: var(--mint); font-size: 28px; margin-right: 6px; }
-    .hero { background: #e8f5e7; }
-    .amount { font-size: clamp(35px, 7vw, 60px); font-weight: 750; letter-spacing: -.06em; }
-    .totals dd { font-size: 15px; }
-    .totals p { margin-top: 8px; }
-    .stack { display: flex; height: 12px; overflow: hidden; border-radius: 8px; background: #e8ede7; margin-top: 10px; }
-    .stack span { background: #31534a; }
-    .stack span:nth-child(2) { background: var(--green); }
-    .stack span:nth-child(3) { background: #81aa5c; }
-    canvas { display: block; width: 100%; height: 145px; margin-top: 8px; }
-    .notice { background: #fff2df; padding: 12px; border-radius: 8px; }
-    .print-only { display: none; }
-    a { color: var(--green); }
-    @media (max-width: 710px) { main { grid-template-columns: 1fr; } }
+
+    .calc-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.62rem 0.75rem;
+      font-size: 0.95rem;
+      font-family: "Arimo", system-ui, sans-serif;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .calc-input:focus {
+      outline: none;
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .result-card {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.8rem;
+      background: linear-gradient(160deg, #f8fafc 0, #ffffff 90%);
+    }
+
+    .result-title {
+      margin: 0 0 0.2rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .result-value {
+      margin: 0;
+      font-family: "Raleway", system-ui, sans-serif;
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 1.12rem;
+    }
+
+    .small-disclaimer {
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .contact-strip {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-name {
+      font-family: "Raleway", system-ui, sans-serif;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    .contact-role {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      font-size: 0.92rem;
+    }
+
+    .contact-links a:hover { color: var(--primary); text-decoration: underline; }
+
+    footer {
+      padding: 1rem 1.6rem 1.4rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+      border-top: 1px solid var(--border);
+      background: #f9fafb;
+    }
+
+    @media (max-width: 768px) {
+      .page { max-width: 100%; }
+      .topbar { padding: 0.75rem 0.95rem; }
+      .menu-panel { width: 100vw; }
+      .menu-text { display: none; }
+      header.hero { padding: 1.2rem 0.95rem 1.4rem; }
+      main { padding: 1.2rem 0.95rem 1.8rem; }
+      .hero-inner { flex-direction: column; align-items: stretch; gap: 1rem; }
+      .hero-text { width: 100%; }
+      .hero h1 { font-size: clamp(32px, 9vw, 42px); line-height: 1.1; }
+      .hero h2 { font-size: clamp(24px, 7vw, 32px); line-height: 1.2; }
+      .hero-lead,
+      .section-subtitle,
+      .card p,
+      .card ul,
+      .small-disclaimer,
+      .contact-role,
+      .contact-links,
+      p,
+      li {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .hero-badges { gap: 0.4rem; margin: 0.7rem 0 0.9rem; }
+      .badge { font-size: 0.78rem; padding: 0.26rem 0.6rem; }
+      .cta-row { flex-direction: column; align-items: stretch; gap: 0.55rem; }
+      .cta-row a,
+      .btn-primary,
+      .btn-secondary,
+      .btn-wa {
+        width: 100%;
+        min-height: 48px;
+        padding: 14px 20px;
+        font-size: 16px;
+        border-radius: 12px;
+      }
+      .hero-photo { min-width: 0; flex: 1 1 100%; min-height: 340px; }
+      .hero-photo::before { width: 300px; height: 300px; }
+      .hero-people { padding: 22px 10px 126px; gap: 8px; }
+      .hero-image-box { width: auto; height: auto; }
+      .hero-person.jonas { left: 25px; }
+      .hero-person.jonas .hero-image-box img { width: 260px; }
+      .hero-person.timo { left: -80px; }
+      .hero-person.timo .hero-image-box img { width: 130px; }
+      .hero-card {
+        right: 50%;
+        transform: translateX(50%);
+        width: min(92vw, 340px);
+        bottom: 4px;
+        padding: 14px 18px;
+      }
+      .contact-strip { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .stats-grid { grid-template-columns: 1fr; }
+      .card, .contact-card, .stat-card, .result-card { width: 100%; }
+      .card, .contact-card { padding: 1rem; }
+      section { margin-bottom: 1.4rem; }
+    }
+
+    @media (max-width: 430px) {
+      body { font-size: 15px; }
+      .topbar { padding: 0.6rem 0.8rem; }
+      .topbar-avatars img { width: 40px; height: 40px; }
+      .topbar-title { font-size: 0.74rem; }
+      .topbar-tagline { font-size: 0.68rem; }
+      header.hero { padding: 1rem 0.8rem 1.2rem; }
+      main { padding: 1rem 0.8rem 1.5rem; }
+      .hero-photo { min-height: 280px; }
+      .hero h1 { font-size: 1.35rem; }
+      .badge { font-size: 0.72rem; padding: 0.22rem 0.48rem; }
+      .btn-primary, .btn-secondary, .btn-wa { font-size: 15px; }
+      h2 { font-size: 1.2rem; }
+      .contact-name { font-size: 0.85rem; }
+      footer { font-size: 0.7rem; padding: 0.8rem; }
+    }
+
+    @media (max-width: 375px) {
+      .topbar { padding: 0.5rem 0.6rem; }
+      .hero h1 { font-size: 1.1rem; }
+      .hero-lead { font-size: 0.75rem; }
+      h2 { font-size: 1.1rem; }
+      main { padding: 1rem 0.6rem 1.5rem; }
+    }
+  
+@media (max-width:768px){
+  .hero-photo,
+  .hero-card{
+    display:none !important;
+  }
+
+  .hero-inner{
+    display:block !important;
+  }
+
+  .hero-text{
+    width:100% !important;
+    max-width:100% !important;
+  }
+}
+
+
+
+    .avd-calculator {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+      gap: 1rem;
+      align-items: start;
+    }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .menu-panel[inert] { visibility: hidden; }
+    .avd-calculator .card, .avd-faq .card { min-width: 0; margin: 0; }
+    .avd-fields, .avd-results, .avd-faq { display: grid; gap: 0.75rem; }
+    .avd-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0.75rem 0; }
+    .avd-fields .wide { grid-column: 1 / -1; }
+    .avd-fields .check { flex-direction: row; align-items: flex-start; }
+    .avd-fields input[type="checkbox"] { margin-top: 0.3rem; accent-color: var(--primary); }
+    .avd-fields small { color: var(--muted); line-height: 1.35; }
+    .avd-calculator .calc-input { min-width: 0; width: 100%; }
+    .avd-calculator .avd-year { width: auto; }
+    .avd-calculator h3, .avd-calculator p { margin: 0; }
+    .avd-calculator p + p { margin-top: 0.4rem; }
+    .avd-calculator .small { font-size: 0.85rem; }
+    .avd-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+    .avd-calculator summary, .avd-faq summary { cursor: pointer; color: var(--primary); font-weight: 700; }
+    .avd-calculator details > p, .avd-faq details > p { margin-top: 0.6rem; }
+    .avd-calculator .result-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 0.5rem; }
+    .avd-calculator .result-value { overflow-wrap: anywhere; }
+    .avd-calculator .avd-capital { color: var(--primary); font: 800 clamp(1.7rem, 5vw, 2.85rem)/1.2 "Raleway", sans-serif; margin: 0.25rem 0; overflow-wrap: anywhere; }
+    .avd-calculator .avd-quote { background: #e8f4f6; border-radius: 12px; padding: 0.55rem 0.7rem; color: #164957; }
+    .avd-calculator .avd-error { color: var(--danger); }
+    .avd-calculator .child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 0.4rem; align-items: end; margin: 0.7rem 0; }
+    .avd-button { border: 1px solid var(--border); border-radius: 12px; padding: 0.5rem 0.75rem; background: var(--soft); color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; }
+    .avd-button:hover { background: #e8f4f6; }
+    .avd-button:disabled { opacity: 0.6; cursor: default; }
+    .avd-calculator .avd-stack { display: flex; height: 10px; overflow: hidden; border-radius: 10px; background: var(--soft); margin-top: 0.7rem; }
+    .avd-stack span:nth-child(1) { background: #2e6f80; }
+    .avd-stack span:nth-child(2) { background: #f0b85c; }
+    .avd-stack span:nth-child(3) { background: #70a887; }
+    .avd-calculator canvas { display: block; width: 100%; height: 155px; margin-top: 0.7rem; }
+    .avd-calculator a, .small-disclaimer a { color: var(--primary); text-decoration: underline; }
+    .avd-print-only { display: none; }
+    @media (max-width: 800px) { .avd-calculator { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 480px) {
+      .avd-calculator .result-grid { grid-template-columns: minmax(0, 1fr); }
+      .avd-calculator .avd-row { flex-wrap: wrap; }
+      #rechner input, #rechner select { font-size: 16px; }
+    }
     @page { size: A4; margin: 13mm; }
     @media print {
-      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      body { background: white; }
-      .wrap { width: 100%; }
-      header { padding: 10px 14px; }
-      h1 { font-size: 31px; }
-      main { display: block; padding-top: 10px; }
-      form, .no-print { display: none !important; }
-      .print-only { display: block; margin-bottom: 8px; }
-      .box { break-inside: avoid; padding: 10px; margin-bottom: 8px; }
-      .amount { font-size: 36px; }
-      canvas { height: 105px; }
+      * { print-color-adjust: exact; }
+      html, body, .page, main { background: #fff; overflow: visible; }
+      .page { display: block; max-width: none; min-height: 0; box-shadow: none; }
+      .page > :not(main), main > :not(#rechner), .avd-no-print, .avd-calculator form { display: none !important; }
+      main { padding: 0; }
+      .avd-calculator { display: block; }
+      .avd-calculator .card { break-inside: avoid; box-shadow: none; }
+      .avd-print-only { display: block; }
+      .avd-calculator .result-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-  </style>
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <div class="row">
-        <span>Private Altersvorsorge</span>
-        <button id="print" class="no-print" type="button">Drucken / PDF</button>
-      </div>
-      <h1>Altersvorsorgedepot</h1>
-      <p>Depotregeln ab 2027 · Rechtsstand 12.11.2026</p>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <form id="inputs" class="box">
-      <h2>Deine Angaben</h2>
-      <div class="fields">
-        <label>Eigenbeitrag / Monat (€)
-          <input id="monthly" type="number" min="0" max="570" step="0.01" value="150" required>
-        </label>
-        <label>Rendite nach Kosten (% p. a.)
-          <input id="rate" type="number" min="-50" max="30" step="0.1" value="4.5" required>
-        </label>
-        <label>Alter Anfang 2027
-          <input id="age" type="number" min="18" max="65" value="37" required>
-          <small>Ansparziel: 65 Jahre</small>
-        </label>
-        <label>Mitgebrachtes Startkapital (€)
-          <input id="start" type="number" min="0" max="100000000" step="0.01" value="0" required>
-        </label>
-        <label class="wide">Zu versteuerndes Einkommen / Jahr (€)
-          <input id="income" type="number" min="0" max="10000000" value="40000" required>
-          <small>Betrag laut Steuerbescheid vor Depot-Abzug</small>
-        </label>
-        <label class="wide">Veranlagung
-          <select id="filing">
-            <option value="single">Einzelveranlagung</option>
-            <option value="joint">Zusammenveranlagung · gemeinsames Einkommen</option>
-          </select>
-        </label>
-      </div>
-      <details>
-        <summary>Kinder &amp; weitere Angaben</summary>
-        <div id="children"></div>
-        <p><button id="add" type="button">+ Kind hinzufügen</button></p>
-        <p class="small">Nur Kinder mit zugeordneter Zulage eintragen. Das letzte Kindergeldjahr zählt mit.</p>
-        <div class="fields">
-          <label>Auszahlplan bis Alter
-            <input id="endAge" type="number" min="85" max="120" value="90" required>
-          </label>
-          <label class="wide check">
-            <input id="bonus" type="checkbox"> U25-Einmalbonus im ersten Jahr verfügbar
-          </label>
+  <div class="page">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-avatars">
+          <img src="jonas-halbkoerper.png" alt="Jonas Plener" />
+          <img src="timo-halbkoerper.png" alt="Timo Hügel" />
         </div>
-      </details>
-    </form>
+        <div>
+          <div class="topbar-title">Jonas Plener &amp; Timo Hügel</div>
+          <div class="topbar-tagline">Finanzberatung</div>
+        </div>
+      </div>
 
-    <section aria-label="Ergebnis">
-      <p id="error" class="notice" role="status" hidden></p>
-      <div id="result">
-        <p id="printInputs" class="print-only small"></p>
-        <section class="box">
-          <div class="row">
-            <h2>Förderung pro Jahr</h2>
-            <select id="year" class="no-print" aria-label="Beitragsjahr auswählen"></select>
+      <div class="menu-wrap">
+        <div class="menu-text">Für Eltern, Selbstständige und Angestellte<br />im Kinzigtal &amp; der Ortenau</div>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menuPanel">
+          <span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+
+      <div class="menu-overlay" id="menuOverlay"></div>
+      <nav class="menu-panel" id="menuPanel" aria-label="Navigation" inert>
+        <div class="menu-header">
+          <span class="menu-header-title">Menü</span>
+          <button type="button" class="menu-close-btn" aria-label="Menü schließen">✕</button>
+        </div>
+        <div class="menu-content">
+          <section class="menu-section">
+            <h2 class="menu-section-title">Startseite</h2>
+            <ul class="menu-section-links"><li><a href="index.html">Themenauswahl</a></li></ul>
+          </section>
+          <section class="menu-section">
+            <h2 class="menu-section-title">Angestellt</h2>
+            <ul class="menu-section-links">
+              <li><a href="vermoegen-aufbauen-investieren.html">Vermögen aufbauen</a></li>
+              <li><a href="bav.html">bAV</a></li>
+              <li><a href="arbeitskraftabsicherung.html">Arbeitskraft absichern</a></li>
+              <li><a href="sachversicherungen.html">Sachversicherungen</a></li>
+              <li><a href="immobilien-finanzierung.html">Immobilien &amp; Finanzierung</a></li>
+            </ul>
+          </section>
+          <section class="menu-section">
+            <h2 class="menu-section-title">Eltern &amp; Familie</h2>
+            <ul class="menu-section-links">
+              <li><a href="kinder-absichern.html">Kinder absichern</a></li>
+              <li><a href="eltern-retter-kindererziehungszeiten.html">Kindererziehungszeiten</a></li>
+              <li><a href="avd.html" class="active" aria-current="page">Altersvorsorgedepot</a></li>
+              <li><a href="risikoleben.html">Familie absichern</a></li>
+            </ul>
+          </section>
+          <section class="menu-section">
+            <h2 class="menu-section-title">Unternehmer &amp; Selbstständig</h2>
+            <ul class="menu-section-links">
+              <li><a href="liquiditaet.html">Liquidität</a></li>
+              <li><a href="betriebliche-krankenversicherung.html">Betriebliche Krankenversicherung</a></li>
+              <li><a href="energie.html">Energie</a></li>
+              <li><a href="betriebliche-sachversicherung.html">Betriebliche Sachversicherungen</a></li>
+              <li><a href="ruerup.html">Rürup</a></li>
+            </ul>
+          </section>
+          <section class="menu-section">
+            <h2 class="menu-section-title">Karriere &amp; Ausbildung</h2>
+            <ul class="menu-section-links">
+              <li><a href="ausbildung-und-zukunft.html">Ausbildung &amp; Zukunft</a></li>
+              <li><a href="karriere-im-finanzbereich.html">Karriere im Finanzbereich</a></li>
+            </ul>
+          </section>
+        </div>
+      </nav>
+    </div>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-label"><span class="dot"></span>Private Altersvorsorge ab 2027</div>
+          <h1>Das Altersvorsorgedepot <strong>mit staatlicher Förderung</strong></h1>
+          <p class="hero-lead">
+            Mit dem Altersvorsorgedepot kannst du langfristig am Kapitalmarkt sparen.
+            Berechne, wie viel Zulage zu deinem Beitrag dazukommen kann und welches Depotkapital daraus bis 65 entstehen könnte.
+          </p>
+
+          <div class="hero-badges">
+            <a href="#foerderlogik" class="badge"><span>Förderlogik</span><span class="arrow">↓</span></a>
+            <a href="#rechner" class="badge"><span>Förderrechner</span><span class="arrow">↓</span></a>
+            <a href="#depot" class="badge"><span>So funktioniert’s</span><span class="arrow">↓</span></a>
+            <a href="#fuer-wen" class="badge"><span>Für wen sinnvoll</span><span class="arrow">↓</span></a>
+            <a href="#kontakt" class="badge"><span>Kontakt</span><span class="arrow">↓</span></a>
+        </div>
+
+          <div class="cta-row">
+            <a href="#rechner" class="btn-primary">Jetzt Förderung berechnen</a>
           </div>
-          <p id="annualCaption" class="small"></p>
-          <dl class="breakdown">
-            <div><dt>Selbst eingezahlt</dt><dd id="annualPayment"></dd></div>
-            <div><dt>Zulagen ins Depot</dt><dd id="annualGrant"></dd></div>
-            <div><dt>Zusätzlicher Steuervorteil</dt><dd id="annualTax"></dd></div>
-          </dl>
-          <p id="annualQuote" class="quote">
-            <strong id="annualPercent"></strong> Förderquote im Beitragsjahr
-          </p>
-        </section>
+          <div class="cta-row" style="margin-top: 0.6rem;">
+            <a href="https://wa.me/4917663796605" target="_blank" rel="noopener" class="btn-secondary">Timo kontaktieren</a>
+            <a href="https://wa.me/4915141678134" target="_blank" rel="noopener" class="btn-wa">Jonas kontaktieren</a>
+          </div>
+        </div>
 
-        <section class="box hero">
-          <h2>Voraussichtliches Depotkapital mit 65</h2>
-          <p id="capital" class="amount"></p>
-          <p id="return"></p>
-          <p id="payout" class="small"></p>
-          <p id="milestone" class="small"></p>
-        </section>
+        <div class="hero-photo">
+          <div class="hero-people">
+            <div class="hero-person jonas"><div class="hero-image-box"><img src="jonas-halbkoerper.png" alt="Jonas Plener" /></div></div>
+            <div class="hero-person timo"><div class="hero-image-box"><img src="timo-halbkoerper.png" alt="Timo Hügel" /></div></div>
+          </div>
+          <div class="hero-card">
+            <h3>Eure Ansprechpartner</h3>
+            <ul>
+              <li>Fördercheck und Riester-Vertragsvergleich</li>
+              <li>Beratung digital und vor Ort</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-        <section class="box totals">
-          <h3>Einzahlungen und Förderung bis 65</h3>
-          <div id="stack" class="stack" aria-hidden="true"><span></span><span></span><span></span></div>
-          <dl class="breakdown">
-            <div><dt>Selbst eingezahlt</dt><dd id="totalPayment"></dd></div>
-            <div><dt>Zulagen ins Depot</dt><dd id="totalGrant"></dd></div>
-            <div><dt>Zusätzlicher Steuervorteil</dt><dd id="totalTax"></dd></div>
-          </dl>
-          <p id="totalQuote" class="small"></p>
-        </section>
+      <div class="stats-grid">
+        <article class="stat-card blue">
+          <div class="stat-label">Grundzulage</div>
+          <div class="stat-number">bis 540 € / Jahr</div>
+          <p class="stat-copy">Maximale Grundzulage ab 150 € Eigenbeitrag pro Monat.</p>
+        </article>
+        <article class="stat-card orange">
+          <div class="stat-label">Kinderzulage</div>
+          <div class="stat-number">bis 300 € je Kind</div>
+          <p class="stat-copy">Pro Jahr je Kind mit zugeordneter Zulage.</p>
+        </article>
+        <article class="stat-card blue">
+          <div class="stat-label">Fördersatz</div>
+          <div class="stat-number">50 % auf die ersten 360 €</div>
+          <p class="stat-copy">Auf den weiteren Eigenbeitrag bis 1.800 € im Jahr gibt es 25 %.</p>
+        </article>
+        <article class="stat-card green">
+          <div class="stat-label">Mindestbeitrag</div>
+          <div class="stat-number">120 € / Jahr</div>
+          <p class="stat-copy">Das entspricht 10 € im Monat als Mindestbeitrag für Zulagen.</p>
+        </article>
+      </div>
 
-        <section class="box">
-          <h3>Depotkapital im Zeitverlauf</h3>
-          <p id="chartText" class="small"></p>
-          <canvas id="chart" role="img" aria-label="Verlauf des Depotkapitals"></canvas>
-        </section>
+    </header>
 
-        <details class="box no-print">
-          <summary>Berechnung und Rechtsgrundlagen</summary>
-          <p id="taxDetails"></p>
-          <p class="small">Modell für eine unmittelbar förderberechtigte Person. Der Rechner schätzt den zusätzlichen Steuervorteil aus der tariflichen Einkommensteuer vor und nach dem Sonderausgabenabzug. Vom Unterschied wird der Zulagenanspruch abgezogen. Kirchensteuer, Solidaritätszuschlag und weitere Wechselwirkungen des Steuerbescheids bleiben außen vor.</p>
-          <p class="small">Ab 120 € Eigenbeitrag pro Jahr beträgt die Grundzulage 50 % auf die ersten 360 € und 25 % auf den weiteren Beitrag bis 1.800 €. Je zugeordnetem Kind gibt es bis zu 300 €. Der Sonderausgabenabzug umfasst bis zu 1.800 € Eigenbeitrag plus Zulagenanspruch.</p>
-          <p class="small">Die Förderquote setzt Zulagen und zusätzlichen Steuervorteil ins Verhältnis zu den eigenen Einzahlungen. Das Startkapital zählt zum Depotwert. Beiträge und Zulagen werden zum Jahresende angelegt. Die Steuerersparnis bleibt außerhalb des Depots. Die Beispielauszahlung verteilt das Kapital mit 65 gleichmäßig über den gewählten Zeitraum.</p>
-          <p class="small">
-            <a href="https://recht.bund.de/bgbl/1/2026/156/VO.html">Altersvorsorgereformgesetz</a>
-            · <a href="https://www.gesetze-im-internet.de/estg/__32a.html">§ 32a EStG</a>
-          </p>
-        </details>
-        <p class="small">Steuervorteil geschätzt nach § 32a EStG, Tarif ab 2026. Rendite ist eine Annahme. Auszahlung vor Steuern.</p>
+    <main>
+      <section id="foerderlogik">
+        <h2>So funktioniert die staatliche Förderung</h2>
+        <p class="section-subtitle">Dein Eigenbeitrag bestimmt die Höhe der Zulagen. Bei unmittelbarer Förderberechtigung sind mindestens 120 € Eigenbeitrag im Jahr nötig, damit Grund- und Kinderzulage fließen.</p>
+        <div class="grid-3">
+          <article class="card blue-card">
+            <h3 class="card-title">Grundzulage</h3>
+            <p>Für die ersten 360 € Eigenbeitrag im Jahr gibt es 50 Cent pro Euro. Auf den Teil zwischen 360 € und 1.800 € kommen 25 Cent pro Euro dazu. Mit 150 € Eigenbeitrag im Monat erreichst du die maximale Grundzulage von 540 € im Jahr.</p>
+          </article>
+          <article class="card amber-card">
+            <h3 class="card-title">Kinderzulage</h3>
+            <p>Pro Kind mit zugeordneter Zulage gibt es auf die ersten 300 € Eigenbeitrag im Jahr einen Euro pro Euro dazu. Mit 25 € Monatsbeitrag erreichst du 300 € Kinderzulage je berechtigtem Kind.</p>
+          </article>
+          <article class="card green-card">
+            <h3 class="card-title">Zusätzlicher Steuervorteil</h3>
+            <p>Das Finanzamt prüft, ob der Sonderausgabenabzug günstiger ausfällt als die Zulagen. Ein über die Zulagen hinausgehender Steuervorteil wirkt sich über den Steuerbescheid aus.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="rechner">
+        <h2>Altersvorsorgedepot-Rechner</h2>
+        <p class="section-subtitle">Berechne staatliche Zulagen, den geschätzten zusätzlichen Steuervorteil und dein mögliches Depotkapital bis 65. Das Modell rechnet mit einem Depot für eine unmittelbar förderberechtigte Person. Deine Eingaben werden im Browser verarbeitet.</p>
+        <noscript><p class="card signal-card">Bitte aktiviere JavaScript, um den Fördercheck zu nutzen.</p></noscript>
+        <div class="avd-calculator" hidden>
+          <form id="inputs" class="card">
+            <div class="avd-row">
+              <h3 class="card-title">Deine Angaben</h3>
+              <button id="print" class="avd-button" type="button">Drucken / PDF</button>
+            </div>
+            <div class="avd-fields">
+              <label class="calc-field">Eigenbeitrag / Monat (€)
+                <input class="calc-input" id="monthly" type="number" min="0" max="570" step="0.01" value="150" required>
+              </label>
+              <label class="calc-field">Rendite nach Kosten (% p. a.)
+                <input class="calc-input" id="rate" type="number" min="-50" max="30" step="0.1" value="4.5" required>
+              </label>
+              <label class="calc-field">Alter zu Beginn des Jahres 2027
+                <input class="calc-input" id="age" type="number" min="18" max="65" value="37" required>
+                <small>Ansparziel: 65 Jahre</small>
+              </label>
+              <label class="calc-field">Startkapital, z. B. aus einem Übertrag (€)
+                <input class="calc-input" id="start" type="number" min="0" max="100000000" step="0.01" value="0" required>
+              </label>
+              <label class="calc-field wide">Zu versteuerndes Einkommen / Jahr (€)
+                <input class="calc-input" id="income" type="number" min="0" max="10000000" value="40000" required>
+                <small>Laut Steuerbescheid, vor Sonderausgaben für das Depot</small>
+              </label>
+              <label class="calc-field wide">Veranlagung
+                <select class="calc-input" id="filing">
+                  <option value="single">Einzelveranlagung</option>
+                  <option value="joint">Zusammenveranlagung · gemeinsames Einkommen</option>
+                </select>
+              </label>
+            </div>
+            <details>
+              <summary>Kinder &amp; weitere Angaben</summary>
+              <div id="children"></div>
+              <p><button id="add" class="avd-button" type="button">+ Kind hinzufügen</button></p>
+              <p class="small">Nur Kinder mit zugeordneter Zulage eintragen. Das letzte Kindergeldjahr zählt mit. Der Rechner schlägt das Jahr des 18. Geburtstags vor. Passe es bei Bedarf an.</p>
+              <div class="avd-fields">
+                <label class="calc-field">Auszahlplan bis Alter
+                  <input class="calc-input" id="endAge" type="number" min="85" max="120" value="90" required>
+                </label>
+                <label class="calc-field wide check">
+                  <input id="bonus" type="checkbox"> Einmaliger Berufseinsteigerbonus im Startjahr (unter 25 und Anspruch noch offen)
+                </label>
+              </div>
+            </details>
+          </form>
+
+          <div class="avd-results" aria-label="Ergebnis">
+            <p id="error" class="card signal-card avd-error" role="status" hidden></p>
+            <div id="result" class="avd-results">
+              <p id="printInputs" class="avd-print-only small"></p>
+              <section class="card">
+                <div class="avd-row">
+                  <h3 class="card-title">Förderung pro Jahr</h3>
+                  <select id="year" class="calc-input avd-year avd-no-print" aria-label="Beitragsjahr auswählen"></select>
+                </div>
+                <p id="annualCaption" class="small"></p>
+                <dl class="result-grid">
+                  <div class="result-card"><dt class="result-title">Selbst eingezahlt</dt><dd class="result-value" id="annualPayment"></dd></div>
+                  <div class="result-card"><dt class="result-title">Zulagen ins Depot</dt><dd class="result-value" id="annualGrant"></dd></div>
+                  <div class="result-card"><dt class="result-title">Zusätzlicher Steuervorteil</dt><dd class="result-value" id="annualTax"></dd></div>
+                </dl>
+                <p id="grantDetails" class="small"></p>
+                <p id="annualQuote" class="avd-quote">
+                  <strong id="annualPercent"></strong> Förderquote im Beitragsjahr
+                </p>
+              </section>
+
+              <section class="card blue-card">
+                <h3 class="card-title">Mögliches Depotkapital mit 65</h3>
+                <p id="capital" class="avd-capital"></p>
+                <p id="return"></p>
+                <p id="payout" class="small"></p>
+                <p id="milestone" class="small"></p>
+              </section>
+
+              <section class="card">
+                <h3 class="card-title">Einzahlungen und Förderung bis 65</h3>
+                <div id="stack" class="avd-stack" aria-hidden="true"><span></span><span></span><span></span></div>
+                <dl class="result-grid">
+                  <div class="result-card"><dt class="result-title">Selbst eingezahlt</dt><dd class="result-value" id="totalPayment"></dd></div>
+                  <div class="result-card"><dt class="result-title">Zulagen ins Depot</dt><dd class="result-value" id="totalGrant"></dd></div>
+                  <div class="result-card"><dt class="result-title">Zusätzlicher Steuervorteil</dt><dd class="result-value" id="totalTax"></dd></div>
+                </dl>
+                <p id="totalQuote" class="small"></p>
+              </section>
+
+              <section class="card">
+                <h3 class="card-title">Depotkapital im Zeitverlauf</h3>
+                <p id="chartText" class="small"></p>
+                <canvas id="chart" role="img" aria-label="Verlauf des Depotkapitals"></canvas>
+              </section>
+
+              <details class="card avd-no-print">
+                <summary>Berechnung und Rechtsgrundlagen</summary>
+                <p id="taxDetails"></p>
+                <p class="small">Die Schätzung verwendet den Einkommensteuertarif ab 2026 für alle Modelljahre, ein gleichbleibendes zu versteuerndes Einkommen und bei Zusammenveranlagung den Splittingtarif für das gemeinsame Einkommen. Berücksichtigt wird nur der eingegebene Vertrag. Kirchensteuer, Solidaritätszuschlag und weitere Wechselwirkungen des Steuerbescheids bleiben außen vor.</p>
+                <p class="small">Ab 120 € Eigenbeitrag pro Jahr beträgt die Grundzulage 50 % auf die ersten 360 € und 25 % auf den weiteren Beitrag bis 1.800 €. Je zugeordnetem Kind gibt es bis zu 300 €. Der Sonderausgabenabzug umfasst bis zu 1.800 € Eigenbeitrag plus Zulagenanspruch.</p>
+                <p class="small">Die Förderquote setzt Zulagen und zusätzlichen Steuervorteil ins Verhältnis zu den eigenen Einzahlungen. Das Startkapital zählt zum Depotwert. Beiträge und Zulagen werden zum Jahresende angelegt. Die Steuerersparnis bleibt außerhalb des Depots. Die Beispielauszahlung verteilt das Kapital mit 65 gleichmäßig über den gewählten Zeitraum. Sie rechnet ohne weitere Wertentwicklung und ohne Steuern in der Auszahlungsphase. Inflation wird im Modell nicht berücksichtigt.</p>
+                <p class="small">
+                  <a href="https://recht.bund.de/bgbl/1/2026/156/VO.html">Altersvorsorgereformgesetz</a>
+                  · <a href="https://www.gesetze-im-internet.de/estg/__32a.html">§ 32a EStG</a>
+                </p>
+              </details>
+              <p class="small">Die Rendite ist eine Modellannahme. Depotwert und Auszahlung sind vor Steuern angegeben.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="depot">
+        <h2>Was ist das Altersvorsorgedepot?</h2>
+        <p class="section-subtitle">Das Altersvorsorgedepot ist eine staatlich geförderte private Altersvorsorge. Anbieter können die neuen Produkte ab dem 1. Januar 2027 anbieten.</p>
+        <div class="grid-2">
+          <article class="card blue-card">
+            <h3 class="card-title">Ansparen am Kapitalmarkt</h3>
+            <p>Je nach Vertrag fließen deine Beiträge und Zulagen zum Beispiel in Fonds oder ETFs. Ein Altersvorsorgedepot verzichtet auf eine Beitragsgarantie. Der Depotwert kann steigen oder fallen. Daneben sieht die Reform Garantieprodukte mit 80 % oder 100 % Beitragsgarantie zum Auszahlungsbeginn vor.</p>
+          </article>
+          <article class="card green-card">
+            <h3 class="card-title">Auszahlung im Alter</h3>
+            <p>Je nach Vertrag kommt eine lebenslange Leibrente oder ein befristeter Auszahlungsplan bis mindestens zum vollendeten 85. Lebensjahr infrage. Leistungen aus geförderten Beträgen werden in der Auszahlungsphase besteuert.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="fuer-wen">
+        <h2>Für wen kommt die Förderung infrage?</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3 class="card-title">Angestellte und Beamte</h3>
+            <p>Rentenversicherungspflichtige Beschäftigte und Beamte gehören grundsätzlich zum förderberechtigten Personenkreis. Wer zu Beginn des Beitragsjahres unter 25 ist, kann bei erfüllten Voraussetzungen einmalig 200 € Berufseinsteigerbonus erhalten.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Eltern und Familien</h3>
+            <p>Die Kinderzulage hängt vom Kindergeld und der Zuordnung zu einem Elternteil ab. Ab 2027 gelten für die neue Förderung bis zu 300 € je berechtigtem Kind, unabhängig vom Geburtsjahr.</p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Selbstständige</h3>
+            <p>Die Reform öffnet die Förderung auch für viele Selbstständige, etwa Gewerbetreibende und bestimmte Freiberufler mit abgegebener Steuererklärung. Auch Pflichtmitglieder berufsständischer Versorgungswerke können unter bestimmten Voraussetzungen förderberechtigt sein.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Häufige Fragen</h2>
+        <div class="avd-faq">
+          <details class="card">
+            <summary>Was passiert mit meinem Riester-Vertrag?</summary>
+            <p>Du kannst ihn mit der bisherigen Förderung weiterführen. Unter den gesetzlichen Voraussetzungen kommen auch ein Wechsel zur neuen Förderung im bestehenden Vertrag oder ein Übertrag in ein neues Produkt infrage. Welcher Weg passt, hängt unter anderem von Garantien, Kosten und Vertragswert ab.</p>
+          </details>
+          <details class="card">
+            <summary>Kann ich mehr als 150 € im Monat einzahlen?</summary>
+            <p>Die gesetzliche Einzahlungsgrenze liegt bei 6.840 € im Jahr. Die Zulagenberechnung und der geförderte Sonderausgabenabzug berücksichtigen bis zu 1.800 € Eigenbeitrag im Jahr. Beim Sonderausgabenabzug kommt der Zulagenanspruch hinzu.</p>
+          </details>
+          <details class="card">
+            <summary>Was zeigt die Förderquote?</summary>
+            <p>Der Rechner teilt Zulagen und geschätzten zusätzlichen Steuervorteil durch deinen Eigenbeitrag. Bei 30 € im Monat beträgt die Grundzulage zum Beispiel 180 € im Jahr. Das sind 50 % des Eigenbeitrags. Kinderzulagen und ein möglicher zusätzlicher Steuervorteil erhöhen die Quote.</p>
+          </details>
+        </div>
+        <p class="small-disclaimer">Stand 15. Dezember 2026 · <a href="https://recht.bund.de/bgbl/1/2026/156/VO.html">Altersvorsorgereformgesetz</a> · <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html">Fragen und Antworten des Bundesfinanzministeriums</a></p>
+      </section>
+    <section id="kontakt">
+      <h2>Dein Altersvorsorgedepot persönlich besprechen</h2>
+      <p class="section-subtitle">Wir schauen gemeinsam, welche Förderung zu deinem Beitrag passt und was deine Möglichkeiten mit einem bestehenden Riester-Vertrag sind.</p>
+      <div class="contact-strip">
+        <div class="contact-card">
+          <div class="contact-name">Jonas Plener</div>
+          <div class="contact-role">Finanzberater</div>
+          <div class="contact-links">
+            <a href="tel:+4915141678134">📞 0151 41678134</a>
+            <a href="mailto:Jonas.Plener@dvag.de">✉️ Jonas.Plener@dvag.de</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-name">Timo Hügel</div>
+          <div class="contact-role">Finanzberater</div>
+          <div class="contact-links">
+            <a href="tel:+4917663796605">📞 0176 63796605</a>
+            <a href="mailto:Timo.Huegel@dvag.de">✉️ Timo.Huegel@dvag.de</a>
+          </div>
+        </div>
       </div>
     </section>
-  </main>
+    </main>
+
+    <footer>Diese Seite ersetzt keine individuelle Rechts-, Steuer- oder Sozialversicherungsberatung. Alle Angaben ohne Gewähr.</footer>
+  </div>
 
   <script>
+    (() => {
+      const button = document.getElementById('burgerBtn');
+      const panel = document.getElementById('menuPanel');
+      const overlay = document.getElementById('menuOverlay');
+      const closeButton = panel.querySelector('.menu-close-btn');
+      const lastLink = [...panel.querySelectorAll('a')].at(-1);
+
+      function setMenu(open) {
+        panel.inert = !open;
+        panel.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        button.setAttribute('aria-expanded', String(open));
+        button.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+        document.body.style.overflow = open ? 'hidden' : '';
+        (open ? closeButton : button).focus();
+      }
+
+      button.addEventListener('click', () => setMenu(panel.inert));
+      closeButton.addEventListener('click', () => setMenu(false));
+      overlay.addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', event => {
+        if (panel.inert) return;
+        if (event.key === 'Escape') setMenu(false);
+        if (event.key === 'Tab' && event.shiftKey && document.activeElement === closeButton) {
+          event.preventDefault();
+          lastLink.focus();
+        } else if (event.key === 'Tab' && !event.shiftKey && document.activeElement === lastLink) {
+          event.preventDefault();
+          closeButton.focus();
+        }
+      });
+    })();
+
     'use strict';
 
     const $ = id => document.getElementById(id);
@@ -258,29 +1284,31 @@
     }
 
     function calculateYear(payment, children, bonus, income, joint) {
-      const grant = payment < 120 ? 0 :
-        0.5 * Math.min(payment, 360) +
-        0.25 * Math.max(0, Math.min(payment, 1800) - 360) +
-        children * Math.min(payment, 300) +
-        (bonus ? 200 : 0);
+      const qualifies = payment >= 120;
+      const base = qualifies
+        ? 0.5 * Math.min(payment, 360) + 0.25 * Math.max(0, Math.min(payment, 1800) - 360)
+        : 0;
+      const childGrant = qualifies ? children * Math.min(payment, 300) : 0;
+      const starterBonus = qualifies && bonus ? 200 : 0;
+      const grant = Math.round((base + childGrant + starterBonus) * 100) / 100;
       const deduction = Math.min(payment, 1800) + grant;
       const before = incomeTax(income, joint);
       const after = incomeTax(income - deduction, joint);
       const extraTax = Math.max(0, before - after - grant);
-      return { payment, grant, deduction, before, after, extraTax };
+      return { payment, base, childGrant, starterBonus, grant, deduction, before, after, extraTax };
     }
 
     function addChild() {
       const row = document.createElement('div');
       row.className = 'child';
       row.innerHTML = `
-        <label>Geburtsjahr
-          <input type="number" min="1900" max="2096" value="2020" required>
+        <label class="calc-field">Geburtsjahr
+          <input class="calc-input" type="number" min="1900" max="2096" required>
         </label>
-        <label>Letztes Kindergeldjahr
-          <input type="number" min="1900" max="2199" value="2038" required>
+        <label class="calc-field">Letztes Kindergeldjahr
+          <input class="calc-input" type="number" min="1900" max="2199" required>
         </label>
-        <button type="button" aria-label="Kind entfernen">×</button>`;
+        <button type="button" class="avd-button" aria-label="Kind entfernen">×</button>`;
       const [birth, last] = row.querySelectorAll('input');
       birth.addEventListener('input', () => {
         if (Number.isFinite(birth.valueAsNumber)) last.value = birth.valueAsNumber + 18;
@@ -288,6 +1316,7 @@
       row.querySelector('button').onclick = () => {
         row.remove();
         update();
+        $('add').focus();
       };
       $('children').append(row);
       update();
@@ -304,6 +1333,9 @@
       $('annualPayment').textContent = result ? cents.format(result.payment) : '–';
       $('annualGrant').textContent = result ? cents.format(result.grant) : '–';
       $('annualTax').textContent = result ? cents.format(result.extraTax) : '–';
+      $('grantDetails').textContent = result
+        ? `Grundzulage ${cents.format(result.base)} · Kinderzulage ${cents.format(result.childGrant)} · Berufseinsteigerbonus ${cents.format(result.starterBonus)}`
+        : '';
       $('annualQuote').hidden = !result?.payment;
       $('annualPercent').textContent = result?.payment
         ? number.format(100 * (result.grant + result.extraTax) / result.payment) + ' %'
@@ -317,12 +1349,15 @@
       const value = id => $(id).valueAsNumber;
       const age = value('age');
       const years = endOfSaving - age;
+      $('bonus').disabled = !(age < 25);
       const children = [...document.querySelectorAll('.child')].map(row =>
         [...row.querySelectorAll('input')].map(input => input.valueAsNumber)
       );
       let error = '';
       if (!form.checkValidity()) {
-        error = 'Bitte prüfe die Eingaben. Das Alter muss zwischen 18 und 65 liegen und der Monatsbeitrag darf höchstens 570 € betragen.';
+        const invalid = form.querySelector(':invalid:not(form)');
+        const label = invalid?.labels?.[0]?.firstChild.textContent.trim();
+        error = label ? `Bitte prüfe deine Eingabe bei „${label}“.` : 'Bitte prüfe deine Eingaben.';
       } else if (children.some(([birth, last]) => last < birth)) {
         error = 'Das letzte Kindergeldjahr muss im Geburtsjahr oder später liegen.';
       }
@@ -398,10 +1433,11 @@
       const canvas = $('chart');
       const { width, height } = canvas.getBoundingClientRect();
       if (!width || !height) return;
-      const scale = Math.max(2, window.devicePixelRatio || 1);
+      const scale = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
       const ctx = canvas.getContext('2d');
+      if (!ctx) return;
       ctx.scale(scale, scale);
       ctx.font = '11px Segoe UI, sans-serif';
 
@@ -413,11 +1449,11 @@
       const x = i => left + (right - left) * i / Math.max(1, balances.length - 1);
       const y = amount => bottom - (bottom - 10) * amount / peak;
 
-      ctx.fillStyle = '#50665e';
+      ctx.fillStyle = '#4b5563';
       for (let i = 0; i <= 3; i++) {
         const amount = peak * i / 3;
         const gridY = y(amount);
-        ctx.strokeStyle = '#d8e4da';
+        ctx.strokeStyle = '#d9e2ec';
         ctx.beginPath();
         ctx.moveTo(left, gridY);
         ctx.lineTo(right, gridY);
@@ -431,8 +1467,8 @@
         ctx.fillText(String(firstYear + balances.length - 2), right, height - 5);
       }
 
-      ctx.strokeStyle = '#00755e';
-      ctx.fillStyle = '#00755e';
+      ctx.strokeStyle = '#2e6f80';
+      ctx.fillStyle = '#2e6f80';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       if (balances.length === 1) {
@@ -445,7 +1481,7 @@
         ctx.lineTo(right, bottom);
         ctx.lineTo(left, bottom);
         ctx.closePath();
-        ctx.fillStyle = '#00755e16';
+        ctx.fillStyle = '#2e6f8016';
         ctx.fill();
       }
 
@@ -460,6 +1496,7 @@
     $('print').addEventListener('click', () => window.print());
     window.addEventListener('beforeprint', drawChart);
     window.addEventListener('afterprint', drawChart);
+    document.querySelector('.avd-calculator').hidden = false;
     new ResizeObserver(drawChart).observe($('chart').parentElement);
     update();
   </script>
